@@ -109,6 +109,11 @@ async function runTests() {
   adultResult = await surveyDbRepository.startOrResumeSession(adultResp);
   assert(adultResult.success === true, 'Adult session started successfully');
   assert(adultResult.session.paintings.length === 20, 'Allocated 20 paintings for adult respondent');
+  const ttlHours =
+    (new Date(adultResult.session.expiresAt).getTime() -
+      new Date(adultResult.session.startedAt).getTime()) /
+    (1000 * 60 * 60);
+  assert(Math.abs(ttlHours - 72) < 0.05, `Session expiration TTL is 3 days / 72 hours (actual: ${ttlHours.toFixed(2)}h)`);
 
   // --------------------------------------------------------------------------
   // TEST 2: Resume Survey by Email
@@ -176,9 +181,9 @@ async function runTests() {
   );
 
   // --------------------------------------------------------------------------
-  // TEST 4: 24h Session Expiration Handling
+  // TEST 4: 3-Day (72h) Session Expiration Handling
   // --------------------------------------------------------------------------
-  console.log('\nTEST 4: 24-Hour Session Expiration Handling');
+  console.log('\nTEST 4: 3-Day (72-Hour) Session Expiration Handling');
   // Create an expired session by updating expires_at to 2 hours ago
   await pool.query(`
     UPDATE survey_sessions 

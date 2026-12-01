@@ -37,9 +37,10 @@ const UUID_V4_REGEX =
 const IMPRESSION_ID_REGEX = /^[a-zA-Z0-9_-]{1,50}$/
 
 /**
- * Validates email strictly according to requirement:
- * The username (local-part before '@') must contain ONLY letters and dots (no numbers or special characters).
- * Example: 'john.doe@gmail.com', 'budi.santoso@pens.ac.id'
+ * Validates email format using standard safe characters:
+ * Letters, numbers, dots (.), underscores (_), hyphens (-), and plus (+) in the local-part,
+ * without leading/trailing punctuation or consecutive dots ('..').
+ * Example: 'john.doe123@gmail.com', 'budi_santoso01@pens.ac.id'
  */
 export function validateEmail(rawEmail: unknown): ValidationResult<string> {
   if (typeof rawEmail !== 'string') {
@@ -71,20 +72,21 @@ export function validateEmail(rawEmail: unknown): ValidationResult<string> {
 
   const [username, domain] = parts
 
-  // Local-part rule: strictly letters (a-z) and dots (.), no numbers or special symbols
-  // Must start and end with a letter, no consecutive dots (..)
-  const usernameLetterDotRegex = /^[a-z]+(?:\.[a-z]+)*$/
-  if (!usernameLetterDotRegex.test(username)) {
+  // Local-part rule: letters (a-z), numbers (0-9), and safe symbols (. _ + -)
+  // Must start and end with alphanumeric character, no consecutive dots (..)
+  const usernameRegex = /^[a-z0-9](?:[a-z0-9._+-]*[a-z0-9])?$/
+  if (!usernameRegex.test(username) || username.includes('..')) {
     return {
       valid: false,
       error:
-        'Nama pengguna email (sebelum @) hanya boleh berupa huruf dan titik (tanpa angka atau simbol lain).',
+        'Format nama pengguna email (sebelum @) tidak valid. Gunakan huruf, angka, atau simbol standar (. _ - +) tanpa diawali/diakhiri simbol atau titik berurutan (contoh: nama.lengkap123@domain.com).',
       code: 'INVALID_EMAIL_USERNAME',
     }
   }
 
   // Domain rule: standard domain format (e.g. gmail.com, pens.ac.id)
-  const domainRegex = /^[a-z0-9.-]+\.[a-z]{2,}$/
+  const domainRegex =
+    /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/
   if (!domainRegex.test(domain) || domain.includes('..')) {
     return {
       valid: false,

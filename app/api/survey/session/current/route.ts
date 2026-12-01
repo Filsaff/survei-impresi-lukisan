@@ -105,7 +105,7 @@ export async function GET(request: Request) {
           code: 'SESSION_EXPIRED',
           title: 'Sesi Survei Kedaluwarsa',
           error:
-            'Sesi survei telah kedaluwarsa (melebihi batas waktu 24 jam). Silakan mulai survei baru.',
+            'Sesi survei telah kedaluwarsa (melebihi batas waktu 3 hari). Silakan mulai survei baru.',
           action: 'RESET_SESSION',
         },
         { status: 410 }

@@ -32,15 +32,21 @@ console.log('SURVEY SECURITY & SANITIZATION TEST SUITE')
 console.log('======================================================\n')
 
 // -----------------------------------------------------------------------------
-// TEST 1: Strict Email Username Validation (Letters and Dots only)
+// TEST 1: Email Username Validation (Letters, Numbers, and Safe Symbols)
 // -----------------------------------------------------------------------------
-console.log('TEST 1: Email Username Rule (Letters & Dots Only)')
+console.log('TEST 1: Email Username Rule (Letters, Numbers & Safe Symbols)')
 
 const validEmails = [
   'john.doe@gmail.com',
   'budi.santoso@pens.ac.id',
   'filsaf@domain.com',
   'nama.pertama.nama.kedua@sub.domain.co.id',
+  'user123@gmail.com',
+  '123user@domain.com',
+  'budi.santoso99@pens.ac.id',
+  'user_test@gmail.com',
+  'user-01@domain.com',
+  'user+test@gmail.com',
 ]
 
 for (const email of validEmails) {
@@ -49,9 +55,6 @@ for (const email of validEmails) {
 }
 
 const invalidEmails = [
-  { email: 'user123@gmail.com', reason: 'Contains numbers in username' },
-  { email: 'user_test@gmail.com', reason: 'Contains underscore in username' },
-  { email: 'user+test@gmail.com', reason: 'Contains plus tag in username' },
   { email: '.user@gmail.com', reason: 'Leading dot in username' },
   { email: 'user.@gmail.com', reason: 'Trailing dot in username' },
   { email: 'user..name@gmail.com', reason: 'Consecutive dots in username' },

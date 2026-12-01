@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { AlertCircle, ArrowRight } from 'lucide-react'
 import {
-  EMAIL_LETTERS_DOTS_REGEX,
   isRespondentValid,
   type Respondent,
 } from '@/domain/survey'
+import { validateEmail } from '@/lib/sanitizer'
 import { Button } from '@/components/ui/button'
 
 export interface RespondentFormProps {
@@ -48,7 +48,7 @@ export const RespondentForm = React.memo(function RespondentForm({
 
     // Clear error message if user starts typing a valid format or clears the field
     if (emailError) {
-      if (!nextEmail.trim() || EMAIL_LETTERS_DOTS_REGEX.test(nextEmail.trim())) {
+      if (!nextEmail.trim() || validateEmail(nextEmail).valid) {
         setEmailError(null)
       }
     }
@@ -57,11 +57,14 @@ export const RespondentForm = React.memo(function RespondentForm({
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
 
-    // 1. Strict email username format check (letters and dots only)
+    // 1. Validate email using shared sanitizer rules (supports letters, numbers, and standard symbols)
     const trimmedEmail = (value.email || '').trim()
-    if (!trimmedEmail || !EMAIL_LETTERS_DOTS_REGEX.test(trimmedEmail)) {
+    const emailValidation = validateEmail(trimmedEmail)
+    if (!trimmedEmail || !emailValidation.valid) {
       setEmailError(
-        'Format email belum sesuai. Nama pengguna email (sebelum @) hanya boleh berupa huruf dan titik tanpa angka atau karakter lain (contoh: nama.lengkap@domain.com).'
+        emailValidation.valid
+          ? 'Format email belum sesuai. Gunakan alamat email yang valid (contoh: nama.lengkap123@domain.com).'
+          : emailValidation.error
       )
       emailInputRef.current?.focus()
       return

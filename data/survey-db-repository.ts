@@ -101,11 +101,11 @@ export const surveyDbRepository: ISurveyDbRepository = {
         [respondentId]
       )
 
-      // 5. Create new session with 24-hour expiration
+      // 5. Create new session with 3-day (72-hour) expiration
       const newSessionResult = await client.query(
         `
         INSERT INTO survey_sessions (respondent_id, status, allow_adult_content, started_at, expires_at)
-        VALUES ($1, 'IN_PROGRESS', $2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '24 hours')
+        VALUES ($1, 'IN_PROGRESS', $2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '3 days')
         RETURNING id, status, started_at, expires_at;
         `,
         [respondentId, allowAdultContent]
@@ -324,7 +324,7 @@ export const surveyDbRepository: ISurveyDbRepository = {
           `,
           [sessionId]
         )
-        const err: any = new Error('Sesi survei telah kedaluwarsa (melebihi batas waktu 24 jam).')
+        const err: any = new Error('Sesi survei telah kedaluwarsa (melebihi batas waktu 3 hari).')
         err.code = 'SESSION_EXPIRED'
         err.title = 'Sesi Survei Kedaluwarsa'
         err.action = 'RESET_SESSION'
@@ -498,7 +498,7 @@ export const surveyDbRepository: ISurveyDbRepository = {
       }
 
       if (sessionRow.status !== 'IN_PROGRESS' || new Date(sessionRow.expires_at).getTime() <= Date.now()) {
-        const err: any = new Error('Sesi survei telah kedaluwarsa.')
+        const err: any = new Error('Sesi survei telah kedaluwarsa (melebihi batas waktu 3 hari).')
         err.code = 'SESSION_EXPIRED'
         err.title = 'Sesi Survei Kedaluwarsa'
         err.action = 'RESET_SESSION'

@@ -166,9 +166,6 @@ export interface ISurveyRepository {
   submitSurvey(session: SurveySession): Promise<SurveySubmissionResult>
 }
 
-export const EMAIL_LETTERS_DOTS_REGEX =
-  /^[a-zA-Z]+(?:\.[a-zA-Z]+)*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-
 export function isRespondentValid(
   respondent: Respondent,
 ) {

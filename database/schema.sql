@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS impressions (
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
--- 4. Tabel Sesi Survei (TTL 24 Jam)
+-- 4. Tabel Sesi Survei (TTL 3 Hari / 72 Jam)
 CREATE TABLE IF NOT EXISTS survey_sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     respondent_id UUID NOT NULL REFERENCES respondents(id) ON DELETE RESTRICT,
