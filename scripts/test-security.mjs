@@ -142,9 +142,9 @@ assert(validateSaveAnswerInput(emptyImpressions).valid === false, 'Empty impress
 
 const tooManyImpressions = {
   ...validAnswer,
-  impressionIds: Array.from({ length: 40 }, (_, i) => `imp-${i}`),
+  impressionIds: Array.from({ length: 42 }, (_, i) => `imp-${i}`),
 }
-assert(validateSaveAnswerInput(tooManyImpressions).valid === false, 'Exceeded impression count (> 38) rejected')
+assert(validateSaveAnswerInput(tooManyImpressions).valid === false, 'Exceeded impression count (> 40) rejected')
 
 const maliciousImpressionId = {
   ...validAnswer,

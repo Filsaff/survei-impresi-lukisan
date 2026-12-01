@@ -342,7 +342,7 @@ export function ImpressionGlossarySection() {
                           <p className="text-xs leading-relaxed text-neutral-700">
                             Kata <strong className="text-neutral-900">{selectedImpression.name}</strong> memiliki
                             karakteristik rasa yang khas dan tidak memiliki padanan ambigu langsung
-                            pada daftar 13 pasang komparasi kuratorial.
+                            pada daftar {WORD_COMPARISONS.length} pasang komparasi kuratorial.
                           </p>
                         </div>
                       )}

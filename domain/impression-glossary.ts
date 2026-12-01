@@ -31,8 +31,10 @@ export interface GlossaryPrinciple {
   description: string
 }
 
+export const TOTAL_IMPRESSIONS_COUNT = 40
+
 export const GLOSSARY_CATEGORIES: { id: ImpressionCategory; label: string }[] = [
-  { id: 'semua', label: 'Semua (38)' },
+  { id: 'semua', label: `Semua (${TOTAL_IMPRESSIONS_COUNT})` },
   { id: 'ketenangan', label: 'Ketenangan & Batin' },
   { id: 'energi', label: 'Energi & Emosi' },
   { id: 'estetika', label: 'Estetika & Karakter' },
@@ -403,6 +405,26 @@ export const GLOSSARY_IMPRESSIONS: ImpressionGlossaryItem[] = [
     categoryLabel: 'Estetika & Karakter',
     keywords: ['memikat', 'daya tarik', 'pesona', 'takjub'],
   },
+  {
+    id: 'impression-39',
+    number: 39,
+    name: 'Lucu',
+    meaning:
+      'Memberi kesan jenaka, menggelitik, lugu, atau menghadirkan humor visual yang mengundang senyum dan tawa.',
+    category: 'suasana',
+    categoryLabel: 'Suasana Hati',
+    keywords: ['jenaka', 'humor', 'menggelitik', 'tawa', 'unik'],
+  },
+  {
+    id: 'impression-40',
+    number: 40,
+    name: 'Ramai',
+    meaning:
+      'Memberi kesan meriah, riuh, dan penuh kehidupan karena banyaknya objek, figur, aktivitas, atau detail visual dalam satu adegan.',
+    category: 'suasana',
+    categoryLabel: 'Suasana Hati',
+    keywords: ['meriah', 'riuh', 'padat', 'banyak objek', 'hidup'],
+  },
 ]
 
 export const WORD_COMPARISONS: WordComparison[] = [
@@ -509,5 +531,21 @@ export const WORD_COMPARISONS: WordComparison[] = [
     descA: 'Paling kontras dan segera menarik perhatian visual karena warna, ukuran, atau posisinya.',
     wordB: 'Megah',
     descB: 'Terasa agung, berdimensi monumental, dan menakjubkan karena kemewahan atau skalanya.',
+  },
+  {
+    id: 'comp-14',
+    title: 'Lucu vs. Gembira',
+    wordA: 'Lucu',
+    descA: 'Menekankan unsur jenaka, keluguan, atau keunikan visual yang mengundang tawa maupun senyum.',
+    wordB: 'Gembira',
+    descB: 'Menekankan perasaan bahagia, ceria, dan sukacita secara umum tanpa harus bersifat humoris.',
+  },
+  {
+    id: 'comp-15',
+    title: 'Ramai vs. Megah',
+    wordA: 'Ramai',
+    descA: 'Menekankan kepadatan figur, detail, aktivitas, dan suasana riuh yang terasa meriah dan hidup.',
+    wordB: 'Megah',
+    descB: 'Menekankan keagungan, skala monumental, dan kewibawaan komposisi meski objeknya tidak padat.',
   },
 ]

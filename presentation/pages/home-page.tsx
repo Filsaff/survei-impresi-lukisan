@@ -11,6 +11,7 @@ import {
 import { PageShell } from "@/presentation/layout/site-layout";
 import { useSurveyNavigation } from "@/presentation/navigation/use-survey-navigation";
 import { ImpressionGlossarySection } from "@/presentation/components/glossary";
+import { TOTAL_IMPRESSIONS_COUNT } from "@/domain/impression-glossary";
 
 import SplitText from "@/components/react-bits/split-text";
 import AnimatedContent from "@/components/react-bits/animated-content";
@@ -385,7 +386,7 @@ export function HomePage() {
                 "
               >
                 <BookOpen size={17} className="text-red-900" />
-                <span>Panduan 38 Impresi</span>
+                <span>Panduan {TOTAL_IMPRESSIONS_COUNT} Impresi</span>
               </a>
             </div>
           </AnimatedContent>

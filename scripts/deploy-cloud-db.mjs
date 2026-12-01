@@ -55,12 +55,14 @@ async function main() {
     await client.query('COMMIT');
     console.log('   ✓ Schema applied successfully.');
 
-    console.log('2. Applying 38 master impressions...');
+    console.log('2. Applying 40 master impressions...');
     const impressionsSql = fs.readFileSync(path.join(process.cwd(), 'database', 'migrations', '005_update_impressions_list.sql'), 'utf-8');
+    const impressionsExtraSql = fs.readFileSync(path.join(process.cwd(), 'database', 'migrations', '008_add_lucu_ramai_impressions.sql'), 'utf-8');
     await client.query('BEGIN');
     await client.query(impressionsSql);
+    await client.query(impressionsExtraSql);
     await client.query('COMMIT');
-    console.log('   ✓ 38 Impressions applied successfully.');
+    console.log('   ✓ 40 Impressions applied successfully.');
 
     console.log('3. Syncing 580 paintings (13 exclusions, 39 adult labels)...');
     const paintingsSql = fs.readFileSync(path.join(process.cwd(), 'database', 'migrations', '007_sync_580_paintings_with_exclusions_and_adult_labels.sql'), 'utf-8');
@@ -92,14 +94,14 @@ async function main() {
   console.log(`   - Lukisan Dikecualikan Ditemukan: ${excludedFoundRes.rows.length} (Harus 0)`);
   console.log(`   - Lukisan Dewasa (Adult): ${adultPaintingsRes.rows[0].count} (Harus 39)`);
   console.log(`   - Lukisan Non-Dewasa (General): ${nonAdultPaintingsRes.rows[0].count} (Harus 528)`);
-  console.log(`   - Total Impresi: ${totalImpressionsRes.rows[0].count} (Harus 38)`);
+  console.log(`   - Total Impresi: ${totalImpressionsRes.rows[0].count} (Harus 40)`);
 
   const isValid = 
     totalPaintingsRes.rows[0].count === 567 &&
     excludedFoundRes.rows.length === 0 &&
     adultPaintingsRes.rows[0].count === 39 &&
     nonAdultPaintingsRes.rows[0].count === 528 &&
-    totalImpressionsRes.rows[0].count === 38;
+    totalImpressionsRes.rows[0].count === 40;
 
   console.log('\n======================================================');
   if (isValid) {

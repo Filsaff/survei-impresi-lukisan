@@ -15,6 +15,7 @@ import {
 import {
   GLOSSARY_CATEGORIES,
   GLOSSARY_IMPRESSIONS,
+  TOTAL_IMPRESSIONS_COUNT,
   WORD_COMPARISONS,
   type ImpressionCategory,
   type ImpressionGlossaryItem,
@@ -202,7 +203,7 @@ export function CuratorialGlossaryDrawer({
               }`}
             >
               <BookOpen size={14} />
-              <span>38 Makna Kata</span>
+              <span>{TOTAL_IMPRESSIONS_COUNT} Makna Kata</span>
             </button>
             <button
               type="button"

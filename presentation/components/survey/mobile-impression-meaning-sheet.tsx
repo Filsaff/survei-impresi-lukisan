@@ -17,6 +17,7 @@ import type { Impression } from '@/domain/survey'
 import {
   GLOSSARY_CATEGORIES,
   GLOSSARY_IMPRESSIONS,
+  TOTAL_IMPRESSIONS_COUNT,
   WORD_COMPARISONS,
   type ImpressionCategory,
   type ImpressionGlossaryItem,
@@ -271,7 +272,7 @@ export function MobileImpressionMeaningSheet({
                   }
                 `}
               >
-                <span>Cari Semua (38)</span>
+                <span>Cari Semua ({TOTAL_IMPRESSIONS_COUNT})</span>
               </button>
             </div>
 
@@ -289,14 +290,14 @@ export function MobileImpressionMeaningSheet({
                         Belum ada kata yang dipilih
                       </p>
                       <p className="mt-1 text-xs text-neutral-500 max-w-xs mx-auto">
-                        Pilih kata impresi pada daftar di bawah lukisan, atau buka tab &quot;Cari Semua&quot; untuk melihat 38 kata impresi.
+                        Pilih kata impresi pada daftar di bawah lukisan, atau buka tab &quot;Cari Semua&quot; untuk melihat {TOTAL_IMPRESSIONS_COUNT} kata impresi.
                       </p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('all')}
                         className="mt-4 rounded-full bg-neutral-900 px-4 py-2 text-xs font-semibold text-white active:scale-95 transition-transform"
                       >
-                        Buka Glosarium 38 Impresi
+                        Buka Glosarium {TOTAL_IMPRESSIONS_COUNT} Impresi
                       </button>
                     </div>
                   ) : (

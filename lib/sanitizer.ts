@@ -35,6 +35,7 @@ const UUID_V4_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 const IMPRESSION_ID_REGEX = /^[a-zA-Z0-9_-]{1,50}$/
+export const MAX_IMPRESSIONS_COUNT = 40
 
 /**
  * Validates email format using standard safe characters:
@@ -267,10 +268,10 @@ export function validateSaveAnswerInput(rawBody: any): ValidationResult<{
     }
   }
 
-  if (impressionIds.length > 38) {
+  if (impressionIds.length > MAX_IMPRESSIONS_COUNT) {
     return {
       valid: false,
-      error: 'Jumlah pilihan impresi melebihi batas maksimal (38 kata).',
+      error: `Jumlah pilihan impresi melebihi batas maksimal (${MAX_IMPRESSIONS_COUNT} kata).`,
       code: 'IMPRESSIONS_LIMIT_EXCEEDED',
     }
   }

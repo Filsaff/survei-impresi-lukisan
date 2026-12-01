@@ -55,6 +55,8 @@ export const impressions: Impression[] = [
   { id: 'impression-36', name: 'Mencolok' },
   { id: 'impression-37', name: 'Bagai Mimpi' },
   { id: 'impression-38', name: 'Mempesona' },
+  { id: 'impression-39', name: 'Lucu' },
+  { id: 'impression-40', name: 'Ramai' },
 ]
 
 const DEFAULT_PAINTING_IMAGE =
